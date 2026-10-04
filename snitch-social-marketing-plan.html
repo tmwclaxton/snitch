@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snitch social marketing plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #EFE6D8;
+      --ink: #1C1B1A;
+      --spot: #F0C400;
+      --teal: #3A5F6B;
+      --muted: color-mix(in srgb, var(--ink) 58%, transparent);
+      --line: color-mix(in srgb, var(--ink) 14%, transparent);
+      --card: color-mix(in srgb, #fff 55%, var(--paper));
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Figtree, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+        linear-gradient(180deg, color-mix(in srgb, var(--spot) 12%, var(--paper)), var(--paper) 28%);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    h1, h2, h3 {
+      font-family: "Young Serif", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 0.6rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      position: relative;
+      display: inline-block;
+    }
+
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      color: var(--spot);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin-top: 2.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid var(--spot);
+      display: inline-block;
+    }
+
+    h3 { font-size: 1.15rem; margin-top: 0.4rem; }
+
+    p { margin: 0 0 0.85rem; }
+    a { color: var(--teal); font-weight: 600; }
+    a:hover { color: var(--ink); }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--spot);
+      padding: 0.9rem 1rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Young Serif", Georgia, serif;
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .callout {
+      border: 1.5px solid var(--ink);
+      background: color-mix(in srgb, var(--spot) 22%, var(--paper));
+      padding: 1rem 1.1rem;
+      margin: 1rem 0 1.5rem;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+    }
+
+    .callout.warn {
+      background: color-mix(in srgb, #c45c26 12%, var(--paper));
+    }
+
+    .callout .label {
+      font-family: Caveat, cursive;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .reel {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      margin: 1rem 0;
+      padding: 1.1rem 1.15rem 1.2rem;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--spot) 70%, transparent);
+      break-inside: avoid;
+    }
+
+    .reel-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .reel-head h3 { margin: 0; flex: 1 1 16rem; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 0.15rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill.score { background: color-mix(in srgb, var(--spot) 55%, white); }
+    .pill.author { background: color-mix(in srgb, var(--teal) 18%, var(--paper)); }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .steps {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.15rem;
+    }
+
+    .steps li { margin: 0.35rem 0; }
+
+    details {
+      border-top: 1px dashed var(--line);
+      padding-top: 0.65rem;
+      margin-top: 0.4rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    summary:hover { color: var(--teal); }
+
+    .caption {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .script {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--ink);
+      background: color-mix(in srgb, var(--spot) 18%, white);
+      box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+
+    .script-label {
+      font-family: Caveat, cursive;
+      font-size: 1.3rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .script-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .script-body {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      font-family: Figtree, system-ui, sans-serif;
+    }
+
+    .script-cue {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .script-sfx {
+      color: #8a5200;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .script-music {
+      color: color-mix(in srgb, var(--ink) 55%, var(--teal));
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .script-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: -0.35rem 0 1rem;
+    }
+
+    .script-key span { font-weight: 700; }
+    .script-key .k-vis { color: var(--teal); }
+    .script-key .k-sfx { color: #8a5200; }
+    .script-key .k-mus { color: color-mix(in srgb, var(--ink) 55%, var(--teal)); font-style: italic; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: color-mix(in srgb, var(--ink) 92%, var(--paper));
+      color: var(--paper);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr.primary td:first-child { box-shadow: inset 4px 0 0 #2f7a45; }
+    tr.stretch td:first-child { box-shadow: inset 4px 0 0 var(--teal); }
+    tr.nano td:first-child { box-shadow: inset 4px 0 0 color-mix(in srgb, var(--ink) 35%, transparent); }
+
+    .weeks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .week-card {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 1rem 1.1rem;
+      box-shadow: 3px 3px 0 var(--spot);
+    }
+
+    .week-card h3 { margin-bottom: 0.7rem; }
+
+    .foot {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 800px) {
+      .stats, .weeks { grid-template-columns: 1fr 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .stats, .weeks { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      .reel, .stat, .week-card, .callout, .script { box-shadow: none; break-inside: avoid; }
+      details[open] summary ~ * { display: block !important; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 data-text="Snitch social marketing plan">Snitch social marketing plan</h1>
+    <p class="lede">
+      Sourced from production winners on
+      <a href="https://www.snitchsocial.net/winners">www.snitchsocial.net/winners</a>
+      (brand: Snitch). Football virality winners were skipped in favor of AI / SEO / tool formats you can actually recreate for the product.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>Winner formats to ship</span></div>
+      <div class="stat"><strong>10</strong><span>Collab targets</span></div>
+      <div class="stat"><strong>~7.5k</strong><span>Best-fit creator size</span></div>
+      <div class="stat"><strong>Prod</strong><span>Snitch environment</span></div>
+    </div>
+
+    <div class="callout">
+      <div class="label">How to use this plan</div>
+      <p style="margin:0">Film 2 reels/week from the list below for 5 weeks. Prioritize formats 1, 3, 5, and 8 first (dashboard proof, contrarian stack, weekly winners list, named workflows). Run nano collabs in parallel with @claragig and @getautoseo before paying stretch accounts.</p>
+    </div>
+
+    <h2>Part 1 - 10 winner reels to recreate</h2>
+    <p class="lede">Each card links to the Snitch post detail and the original TikTok. Under every format is a verbatim read-aloud script (~30-45s). Teal = picture, brown = sound effects, italic = music. Don't say the bracket lines out loud.</p>
+    <p class="script-key">
+      <span><span class="k-vis">[VISUAL]</span> what to show</span>
+      <span><span class="k-sfx">[SFX]</span> whoosh / click / pop</span>
+      <span><span class="k-mus">[MUSIC]</span> bed / sting</span>
+    </p>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>1. AI dashboard that runs my company</h3>
+        <div class="pills">
+          <span class="pill score">Score 84.0</span>
+          <span class="pill">45.0k views</span>
+          <span class="pill author">@claragig</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> I built an AI dashboard that shows me my company</p>
+      <p class="meta"><strong>Format:</strong> Talking head + screen record + circle highlights + kinetic text</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/76">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@claragig/video/7666612102311742742">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Product proof. Snitch is the dashboard. Show real competitor intel, not a fake Notion board.</p>
+      <ol class="steps">
+        <li>Open Snitch winners or feed on desktop. Screen-record a clean walkthrough of top competitor posts, scores, and one analysis sticker.</li>
+        <li>Film a tight talking-head in the top half. Hook in the first 1.5s: "I built a dashboard that snitches on every rival reel."</li>
+        <li>As you name each metric (views, hook type, how-to-copy), circle-highlight that UI region with CapCut / Descript cursor effects.</li>
+        <li>End on a single CTA: "Comment SNITCH and I'll send the workflow" or link in bio to www.snitchsocial.net.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · talking head over screen record · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: soft tech bed under, low]</span>
+<span class="script-cue">[0:00 face on, slight lean in]</span>
+<span class="script-sfx">[SFX: soft mic pop / room tone in]</span>
+Okay so… I built a dashboard that just snitches on every rival reel.
+
+Like, constantly.
+
+<span class="script-cue">[cut to Snitch winners board]</span>
+<span class="script-sfx">[SFX: whoosh hard cut]</span>
+This is Snitch. These are the competitors I'm watching. Their posts. The score. Why it actually won.
+
+<span class="script-cue">[circle highlight score]</span>
+<span class="script-sfx">[SFX: UI click + soft ding]</span>
+Views… hook type… how to copy… it's all sitting on one board. I'm not doomscrolling for this anymore.
+
+<span class="script-cue">[open one analysis sticker]</span>
+<span class="script-sfx">[SFX: paper peel / sticker slap]</span>
+You open a winner and it literally tells you how to remake it. Hook. Format. The move.
+
+<span class="script-cue">[back to face]</span>
+<span class="script-music">[MUSIC: swell 2 beats then duck]</span>
+If you want the workflow, just comment SNITCH and I'll send it. Or hit the link in bio - snitchsocial.net.
+<span class="script-sfx">[SFX: soft end click]</span>
+<span class="script-music">[MUSIC: fade out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">I track every rival reel from one board. Hook, score, how to copy. #aitools #socialmedia #competitoranalysis</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>2. How I built my live dashboard (reply)</h3>
+        <div class="pills">
+          <span class="pill score">Score 76.7</span>
+          <span class="pill">12.6k views</span>
+          <span class="pill author">@claragig</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> how I built my project dashboard</p>
+      <p class="meta"><strong>Format:</strong> Reply sticker + talking head + UI path walkthrough</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/72">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@claragig/video/7669579286268939542">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Tutorial reply format. Perfect for seeding FAQs in comments, then answering with product demos.</p>
+      <ol class="steps">
+        <li>Pin a fake or real comment sticker: "how do you find winning competitor content?"</li>
+        <li>Answer face-to-camera for 2s, then hard-cut into Snitch: Explore → filter → open a winner → show analysis.</li>
+        <li>Narrate the click path out loud ("Winners → open post → how to copy"). Kinetic text for each step name.</li>
+        <li>Call out MCP / Agents page if targeting builders: "Agents can pull the same data."</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · reply sticker format · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: light curious loop under]</span>
+<span class="script-cue">[comment sticker pinned on screen]</span>
+<span class="script-sfx">[SFX: notification bubble]</span>
+Okay wait - someone asked how do you find winning competitor content without rotting on the FYP.
+
+<span class="script-cue">[face, shrug-smile]</span>
+I'll just show you.
+
+<span class="script-cue">[screen: Winners]</span>
+<span class="script-sfx">[SFX: whoosh]</span>
+Winners.
+
+<span class="script-cue">[open a post]</span>
+<span class="script-sfx">[SFX: UI tap]</span>
+Open the post.
+
+<span class="script-cue">[scroll to how-to-copy]</span>
+<span class="script-sfx">[SFX: scroll tick]</span>
+How to copy.
+
+That's… literally it. Hook, format, remake steps. You're done.
+
+<span class="script-cue">[optional Agents page flash]</span>
+<span class="script-sfx">[SFX: soft glitch whoosh]</span>
+And if you're into agents - yeah, they can pull the same stuff through Snitch MCP.
+
+Link's in my bio if you wanna try it.
+<span class="script-music">[MUSIC: short tag out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Replying to: how do you steal competitor hooks without doomscrolling? Live walkthrough inside Snitch.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>3. Do you actually need Obsidian?</h3>
+        <div class="pills">
+          <span class="pill score">Score 72.7</span>
+          <span class="pill">20.7k views</span>
+          <span class="pill author">@claragig</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> Everyone keeps hyping up Obsidian… do you need it?</p>
+      <p class="meta"><strong>Format:</strong> Contrarian hot take + tool screenshot contrast</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/74">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@claragig/video/7668477154681982231">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Position Snitch against bloated social listening stacks. Same energy as "folders vs Obsidian."</p>
+      <ol class="steps">
+        <li>Hook: "Everyone keeps saying you need Brandwatch / Meltwater. Do you?"</li>
+        <li>Flash a dense enterprise UI screenshot (intimidation), then smash-cut to Snitch's paper feed / winners board.</li>
+        <li>Bold kinetic text: HYPE vs WHAT YOU NEED for marketers shipping weekly content.</li>
+        <li>Close: "If you only need competitor reels + winners + how-to-copy, start here."</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · contrarian take · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: tense low drone under hook]</span>
+<span class="script-cue">[face, kinetic: HYPE]</span>
+<span class="script-sfx">[SFX: record scratch-ish hit]</span>
+Okay everyone keeps saying you need Brandwatch. Or Meltwater. Or some giant listening suite.
+
+Do you though?
+
+<span class="script-cue">[flash dense enterprise UI]</span>
+<span class="script-sfx">[SFX: heavy whoosh + muted alarm beep]</span>
+Because that stuff is built for agencies with like… ten seats and a six-month rollout.
+
+<span class="script-cue">[smash-cut to Snitch feed / winners · kinetic: WHAT YOU NEED]</span>
+<span class="script-sfx">[SFX: hard slam cut]</span>
+<span class="script-music">[MUSIC: flip to brighter bed]</span>
+If you just need to ship content every week, you need rival reels, the winners, and how to copy them.
+
+That's Snitch. It's a paper board. Real competitor posts. Remake notes. That's it.
+
+Save this before you buy another seat you're never gonna open.
+<span class="script-sfx">[SFX: soft stamp]</span>
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">You don't need another enterprise listening suite to copy what is working. Save this before you buy another seat.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>4. Install IndexNow (AEO tip)</h3>
+        <div class="pills">
+          <span class="pill score">Score 61.5</span>
+          <span class="pill">6.5k views</span>
+          <span class="pill author">@joshuamaraney</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> Bold text: INSTALL INDEXNOW</p>
+      <p class="meta"><strong>Format:</strong> Pattern-interrupt title + talking head + lower-third logo + screen demo</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/63">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@joshuamaraney/video/7670688963278998791">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Authority tip format. Use for SEO/AEO-adjacent brand content and for teaching Snitch workflows.</p>
+      <ol class="steps">
+        <li>First frame: giant mustard-on-ink text "TRACK WINNERS DAILY" (or "STEAL THIS HOOK").</li>
+        <li>Keep Snitch wordmark / mascot mark anchored in the lower third the whole time.</li>
+        <li>Explain one concrete tactic (e.g. rescore winners weekly, or sync after every launch).</li>
+        <li>Bottom half switches to a 10s screen recording of the exact Snitch click path.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~30s · tip + lower third · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: punchy tip bed, CapCut trending-adjacent]</span>
+<span class="script-cue">[giant title: TRACK WINNERS DAILY · Snitch mark stuck in lower third]</span>
+<span class="script-sfx">[SFX: big title slam]</span>
+Track winners. Daily.
+
+Not in a motivational way. Literally.
+
+<span class="script-cue">[face]</span>
+After every sync, I rescore my winners.
+
+<span class="script-cue">[screen: winners → rescore / open top post]</span>
+<span class="script-sfx">[SFX: UI clicks ×3]</span>
+Fresh posts come in, scores update, and the board just… tells me what's still winning this week. Not last month.
+
+One click. Ten seconds. Then you steal the hook while it's still hot.
+
+Walkthrough's on screen. Link's in the bio.
+<span class="script-sfx">[SFX: end ding]</span>
+<span class="script-music">[MUSIC: sting out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">One free habit that compounds: rescore your winners after every sync. Full walkthrough in the video.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>5. 3 AI videos instead of doomscrolling</h3>
+        <div class="pills">
+          <span class="pill score">Score 59.5</span>
+          <span class="pill">4.1k views</span>
+          <span class="pill author">@claragig</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> Stop doomscrolling and watch these three…</p>
+      <p class="meta"><strong>Format:</strong> Numbered list + PiP source thumbnails + arrows</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/70">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@claragig/video/7671747554907819286">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Turns Snitch winners into a weekly series. Easy to batch-film every Monday.</p>
+      <ol class="steps">
+        <li>Hook: "Stop doomscrolling. Study these 3 competitor reels instead."</li>
+        <li>Pull three real winners from your Snitch board. Show each thumbnail in PiP while you explain the hook pattern.</li>
+        <li>Hand-drawn arrows from your face to each proof frame.</li>
+        <li>CTA: "Full list lives in Snitch Winners" with link.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · numbered list · fill the [FILL] bits before you film</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: upbeat list bed under]</span>
+<span class="script-cue">[face]</span>
+<span class="script-sfx">[SFX: finger snap]</span>
+Stop doomscrolling.
+
+Study these three competitor reels instead.
+
+<span class="script-cue">[PiP winner 1 · arrow from face]</span>
+<span class="script-sfx">[SFX: whoosh + number pop "1"]</span>
+Number one - [FILL: say the hook pattern out loud]. That cold open that makes you stop in like… two seconds.
+
+<span class="script-cue">[PiP winner 2]</span>
+<span class="script-sfx">[SFX: whoosh + number pop "2"]</span>
+Two - [FILL: say the format]. Screen on the bottom, face on top. Proof plus story.
+
+<span class="script-cue">[PiP winner 3]</span>
+<span class="script-sfx">[SFX: whoosh + number pop "3"]</span>
+Three - [FILL: say the CTA move]. They ask for a comment keyword and then actually follow up. Wild concept.
+
+<span class="script-cue">[back to face]</span>
+And no, I didn't find these on my FYP. They came off my Snitch winners board.
+
+Full list's in Snitch. Link in bio.
+<span class="script-music">[MUSIC: fade under CTA]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">3 competitor reels worth studying this week (pulled from Snitch winners, not my FYP).</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>6. Digital marketing tools I use daily</h3>
+        <div class="pills">
+          <span class="pill score">Score 59.2</span>
+          <span class="pill">6.1k views</span>
+          <span class="pill author">@joshuamaraney</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> DIGITAL MARKETING TOOLS &amp; SOFTWARE</p>
+      <p class="meta"><strong>Format:</strong> Tool-stack grid + talking head + hard cuts on logos</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/60">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@joshuamaraney/video/7672450972643380487">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Earn a seat in other creators' tool-stack videos. Also film your own founder stack with Snitch as the social intel layer.</p>
+      <ol class="steps">
+        <li>Open on a grid of logos: Ahrefs / Claude / CapCut / Snitch (or your real stack).</li>
+        <li>Hard-cut to each logo card as you say the job it does. Snitch slot: "competitor reels + winners."</li>
+        <li>Blue / charcoal rim light, clean background, bold keyword captions synced to speech.</li>
+        <li>End card: "Stack link in bio" pointing to a Notion/blog post that features Snitch.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · tool stack · swap logos if your stack differs · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: clean corporate-but-not bed, mid energy]</span>
+<span class="script-cue">[logo grid drops in]</span>
+<span class="script-sfx">[SFX: grid slam]</span>
+Alright - tools I actually use for digital marketing. Not the fake "top 47" list.
+
+<span class="script-cue">[hard cut · Ahrefs or your SEO tool]</span>
+<span class="script-sfx">[SFX: hard cut whoosh]</span>
+This one's research.
+
+<span class="script-cue">[Claude / AI]</span>
+<span class="script-sfx">[SFX: hard cut]</span>
+This one's writing.
+
+<span class="script-cue">[CapCut]</span>
+<span class="script-sfx">[SFX: hard cut]</span>
+Editing.
+
+<span class="script-cue">[Snitch logo punch]</span>
+<span class="script-sfx">[SFX: punch + soft coin]</span>
+And Snitch - competitor reels and winners. Like… what's already working for the people I'm watching.
+
+I don't sit on TikTok for four hours hunting that. Snitch just has it.
+
+Stack link's in my bio if you want the whole thing.
+<span class="script-music">[MUSIC: end tag]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">The stack I use to ship social strategy without living on TikTok. Snitch handles the competitive layer.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>7. Connect social to Search Console</h3>
+        <div class="pills">
+          <span class="pill score">Score 57.9</span>
+          <span class="pill">6.2k views</span>
+          <span class="pill author">@joshuamaraney</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> CONNECT SOCIAL PROFILES TO SEARCH CONSOLE</p>
+      <p class="meta"><strong>Format:</strong> Newsjack / feature drop + split screen UI proof</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/66">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@joshuamaraney/video/7669383250778787090">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Newsjack format. Pair industry SEO news with Snitch as the competitive creative layer.</p>
+      <ol class="steps">
+        <li>Hook on a timely platform change (GSC social properties, Instagram algo note, TikTok search).</li>
+        <li>Split screen: face on top, UI proof on bottom.</li>
+        <li>Bridge to Snitch: "Google can show which social posts get search demand. Snitch shows which rival posts already won."</li>
+        <li>Ship within 48h of the news for newsjack lift.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · newsjack · rewrite the first spoken line to match today's news</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: newsy pulse under, keep low]</span>
+<span class="script-cue">[face + news title lower third]</span>
+<span class="script-sfx">[SFX: news stinger]</span>
+Okay Google just connected social profiles to Search Console -
+
+<span class="script-sfx">[SFX: beat pause]</span>
+- and marketers are acting like that's the whole game.
+
+<span class="script-cue">[split: face top, UI proof bottom]</span>
+<span class="script-sfx">[SFX: split wipe]</span>
+Look - search can show you which social posts get demand. Cool. Useful.
+
+But demand is not the same as a winning creative. Those are different jobs.
+
+<span class="script-cue">[cut to Snitch winners]</span>
+<span class="script-sfx">[SFX: whoosh]</span>
+<span class="script-music">[MUSIC: lift slightly]</span>
+Snitch shows which rival posts already won. Hook. Score. How to copy. So you remake what works, not just what ranks.
+
+Pair them. Ship it this week while people are still talking about it.
+<span class="script-sfx">[SFX: soft end hit]</span>
+<span class="script-music">[MUSIC: out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Google just made social search measurable. Here's how I pair that with competitor reel intel.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>8. 6 AI skills that run my content</h3>
+        <div class="pills">
+          <span class="pill score">Score 55.5</span>
+          <span class="pill">1.7k views</span>
+          <span class="pill author">@claragig</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> These are my AI SKILLS that run my social media</p>
+      <p class="meta"><strong>Format:</strong> Named workflow roles + kinetic list + optional notebook B-roll</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/71">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@claragig/video/7670539390153788694">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Personifies the product loop. Great for MCP / Agents GTM and for human creator series.</p>
+      <ol class="steps">
+        <li>Name 6 Snitch-native "jobs": Scout, Syncer, Analyst, Winner Picker, Copy Coach, Collab Finder.</li>
+        <li>Face-to-camera with centered kinetic text for each job title as you say it.</li>
+        <li>Optional: overhead notebook shot writing the six titles in mustard marker (brand fit).</li>
+        <li>CTA: "Comment SKILLS for the agent workflow" → Agents / MCP page.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · kinetic job titles · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: rhythmic list bed, one hit per job]</span>
+<span class="script-cue">[face]</span>
+These are the six little jobs that basically run my social media for me.
+
+<span class="script-cue">[kinetic: SCOUT]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Scout - finds the rivals worth watching.
+
+<span class="script-cue">[kinetic: SYNCER]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Syncer - pulls their latest reels.
+
+<span class="script-cue">[kinetic: ANALYST]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Analyst - breaks down the hook and the format.
+
+<span class="script-cue">[kinetic: WINNER PICKER]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Winner picker - shows me what actually scored.
+
+<span class="script-cue">[kinetic: COPY COACH]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Copy coach - how to remake it without sounding like a clone.
+
+<span class="script-cue">[kinetic: COLLAB FINDER]</span>
+<span class="script-sfx">[SFX: typewriter pop + soft ding]</span>
+Collab finder - who I should actually partner with next.
+
+That's the Snitch loop. You can do it yourself… or hand it to an agent. Same jobs.
+
+Comment SKILLS and I'll send the agent workflow.
+<span class="script-music">[MUSIC: tag out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">6 jobs that run my social intel: scout, sync, analyze, winners, copy, collabs. Comment SKILLS.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>9. AI subscriptions worth the money</h3>
+        <div class="pills">
+          <span class="pill score">Score 51.8</span>
+          <span class="pill">2.6k views</span>
+          <span class="pill author">@claragig</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> EXPENSIVE AI I think is worth it</p>
+      <p class="meta"><strong>Format:</strong> Paid-stack list with physical prop + sticker overlays</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/73">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@claragig/video/7669180643644837142">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Paid endorsement energy without looking like a hard ad. Works as founder POV or creator collab brief.</p>
+      <ol class="steps">
+        <li>Hold a notebook or phone. Populate stickers one-by-one: Claude, CapCut, Snitch Platform, Apify (or your real paid tools).</li>
+        <li>For Snitch: one concrete payoff line ("competitor winners + how-to-copy without 4 hours of scrolling").</li>
+        <li>Be honest about price; that is the retention hook.</li>
+        <li>CTA to trial / Platform plan.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · paid stack · keep the honesty beat · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: chill confession bed]</span>
+<span class="script-cue">[holding notebook or phone]</span>
+<span class="script-sfx">[SFX: notebook open / phone unlock]</span>
+Okay - expensive AI and social tools I actually renew. Not the ones I downloaded once and ghosted.
+
+<span class="script-cue">[sticker: Claude]</span>
+<span class="script-sfx">[SFX: sticker slap]</span>
+Claude. Writing. Briefs. The "help me think" one.
+
+<span class="script-cue">[sticker: CapCut]</span>
+<span class="script-sfx">[SFX: sticker slap]</span>
+CapCut. Edits that hopefully don't scream CapCut.
+
+<span class="script-cue">[sticker: Snitch Platform]</span>
+<span class="script-sfx">[SFX: sticker slap + soft cash register joke ding]</span>
+Snitch Platform. Competitor winners and how-to-copy… without me losing four hours to scrolling.
+
+Yeah it costs money. No I don't cancel it. The scroll time was the actual bill.
+
+<span class="script-cue">[optional fourth sticker]</span>
+<span class="script-sfx">[SFX: sticker slap]</span>
+And [FILL: your other paid tool] for [FILL: the one job it does].
+
+Trial's in the bio if you want the competitive layer.
+<span class="script-music">[MUSIC: warm fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">The AI + social stack I actually renew. Snitch is the competitive layer. Full list inside.</p>
+      </details>
+    </article>
+
+    <article class="reel">
+      <div class="reel-head">
+        <h3>10. Can AI content rank on Google?</h3>
+        <div class="pills">
+          <span class="pill score">Score 50.1</span>
+          <span class="pill">3.5k views</span>
+          <span class="pill author">@joshuamaraney</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Hook:</strong> CAN AI CONTENT RANK ON GOOGLE</p>
+      <p class="meta"><strong>Format:</strong> Validated refusal: yes → why lazy AI fails → expert fix</p>
+      <div class="links">
+        <a href="https://www.snitchsocial.net/feed/68">Open on Snitch</a>
+        <a href="https://www.tiktok.com/@joshuamaraney/video/7668384849933126920">Original TikTok</a>
+      </div>
+      <h3>Snitch recreation</h3>
+      <p>Positions Snitch as the human+AI research layer, not slop automation. Trust-building for B2B marketers.</p>
+      <ol class="steps">
+        <li>Persistent lower-third question: "Can AI copy competitor hooks?"</li>
+        <li>Answer structure: Yes you can study winners with AI → No, pasting AI scripts fails → Here's the fix (Snitch analysis + human rewrite).</li>
+        <li>Kinetic captions on torso, not just face.</li>
+        <li>Show one Snitch how-to-copy block, then your rewritten Snitch-branded script beside it.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · yes / no / fix · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: thoughtful bed, leave space for beats]</span>
+<span class="script-cue">[lower third stays up: Can AI copy competitor hooks?]</span>
+<span class="script-sfx">[SFX: soft question chime]</span>
+Can AI copy competitor hooks?
+
+Yeah. Kind of. You can study winners with AI. That's real.
+
+<span class="script-cue">[kinetic on torso: NO]</span>
+<span class="script-sfx">[SFX: wrong-buzzer soft / record stop]</span>
+But no - if you just paste a raw AI script, it's gonna flop. People can smell that from a mile away.
+
+<span class="script-cue">[kinetic: THE FIX · show Snitch how-to-copy]</span>
+<span class="script-sfx">[SFX: correct ding]</span>
+<span class="script-music">[MUSIC: lift]</span>
+The fix is research first. Snitch gives you the hook, the format, and how to copy it.
+
+<span class="script-cue">[split: Snitch notes | your rewritten script]</span>
+<span class="script-sfx">[SFX: paper slide]</span>
+Then you rewrite it in your voice. Human on top. AI underneath.
+
+That's how you go viral without sounding like slop.
+
+Research layer's in the bio if you want it.
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Yes, AI can help you rank and go viral. No, lazy AI won't. Here's the research → rewrite loop I use.</p>
+      </details>
+    </article>
+
+    <h2>Part 2 - Collab shortlist (~10k SEO / AI)</h2>
+    <div class="callout warn">
+      <div class="label">Follower filter note</div>
+      <p style="margin:0">Snitch find_influencers returned several wrong-size or wrong-handle matches (e.g. @sabrina_ramonov ~800k, @taki.gpt ~87k). Those were discarded. This shortlist was rebuilt from TikTok video search authors with verified follower counts in / near the 2.5k-25k band, plus @claragig (7.5k) from your tracked winners.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Creator</th>
+          <th>Followers</th>
+          <th>Tier</th>
+          <th>Why they fit</th>
+          <th>Collab ask</th>
+          <th>Profile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="primary">
+          <td>@claragig</td>
+          <td>7.5k</td>
+          <td>Primary</td>
+          <td>Already in your winners set. AI workflows, dashboards, tool lists. Audience overlaps Snitch ICP.</td>
+          <td>Product-seeded series: "I track competitor reels with Snitch" + affiliate / Platform trial.</td>
+          <td><a href="https://www.tiktok.com/@claragig">TikTok</a></td>
+        </tr>
+        <tr class="primary">
+          <td>@getautoseo</td>
+          <td>4.4k</td>
+          <td>Primary</td>
+          <td>Ships "how to use AI in SEO" educational clips. Natural bridge from SEO → social competitive intel.</td>
+          <td>Co-created reel: AI SEO stack that includes social winner research.</td>
+          <td><a href="https://www.tiktok.com/@getautoseo">TikTok</a></td>
+        </tr>
+        <tr class="primary">
+          <td>@devdiariesx</td>
+          <td>5.8k</td>
+          <td>Primary</td>
+          <td>SEO specialist posting AI marketing stack content. Builder + marketer crossover.</td>
+          <td>Tool-stack cameo + screen demo of Snitch winners.</td>
+          <td><a href="https://www.tiktok.com/@devdiariesx">TikTok</a></td>
+        </tr>
+        <tr class="primary">
+          <td>@memberspacehq</td>
+          <td>7.1k</td>
+          <td>Primary</td>
+          <td>Publishing AEO explainers to a creator/commerce audience. Brand account, still collab-friendly.</td>
+          <td>AEO vs social intel comparison; Snitch as the creative research half.</td>
+          <td><a href="https://www.tiktok.com/@memberspacehq">TikTok</a></td>
+        </tr>
+        <tr class="nano">
+          <td>@gambill_</td>
+          <td>2.7k</td>
+          <td>Nano</td>
+          <td>AEO/GEO mistake content. Small but highly on-niche for answer-engine marketers.</td>
+          <td>Paid nano test: one educational reel + story link. Cheap learning.</td>
+          <td><a href="https://www.tiktok.com/@gambill_">TikTok</a></td>
+        </tr>
+        <tr class="nano">
+          <td>@rory.ridgers</td>
+          <td>3.1k</td>
+          <td>Nano</td>
+          <td>AI agency / outbound angle. Good for "tools that book calls" narratives.</td>
+          <td>Offer free Platform access in exchange for honest workflow reel.</td>
+          <td><a href="https://www.tiktok.com/@rory.ridgers">TikTok</a></td>
+        </tr>
+        <tr class="stretch">
+          <td>@tjrobertson52</td>
+          <td>18.6k</td>
+          <td>Stretch</td>
+          <td>Explains how AI answer engines research recommendations. Slightly above 10k, strong AEO fit.</td>
+          <td>Guest reel on competitive social proof feeding AI visibility.</td>
+          <td><a href="https://www.tiktok.com/@tjrobertson52">TikTok</a></td>
+        </tr>
+        <tr class="stretch">
+          <td>@michal_digital_marketer</td>
+          <td>23.7k</td>
+          <td>Stretch</td>
+          <td>SEO prompt / ads educator. Higher reach for a single paid placement.</td>
+          <td>Sponsored prompt video that ends with "research winners in Snitch before you generate."</td>
+          <td><a href="https://www.tiktok.com/@michal_digital_marketer">TikTok</a></td>
+        </tr>
+        <tr class="stretch">
+          <td>@rakos.media</td>
+          <td>27k</td>
+          <td>Stretch</td>
+          <td>Family agency posting AEO/SEO/GEO explainers. Clear B2B service audience.</td>
+          <td>Case-style collab: how agencies use competitor reel intel before content sprints.</td>
+          <td><a href="https://www.tiktok.com/@rakos.media">TikTok</a></td>
+        </tr>
+        <tr class="nano">
+          <td>@pasimacademy</td>
+          <td>2.0k</td>
+          <td>Nano</td>
+          <td>ChatGPT/Claude for digital marketers. Tiny but message-perfect for agentic Snitch GTM.</td>
+          <td>MCP / Agents demo collab. Seed early adopters.</td>
+          <td><a href="https://www.tiktok.com/@pasimacademy">TikTok</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Outreach sequence (2 weeks)</h2>
+    <div class="weeks">
+      <section class="week-card">
+        <h3>Week 1 - Nano / primary</h3>
+        <ol class="steps">
+          <li>DM / email @claragig, @getautoseo, @devdiariesx, @memberspacehq.</li>
+          <li>Offer: free Platform for 30 days + $150-400 flat for one educational reel (not a hard ad read).</li>
+          <li>Brief them with reel #1 or #8 from this plan as the creative reference.</li>
+          <li>Keep winners you like in Snitch via keep_influencer after a fresh find if you want ongoing tracking.</li>
+        </ol>
+      </section>
+      <section class="week-card">
+        <h3>Week 2 - Stretch tests</h3>
+        <ol class="steps">
+          <li>Only escalate to @tjrobertson52 / @michal_digital_marketer / @rakos.media if Week 1 creatives convert to signups.</li>
+          <li>Ask for whitelisting rights so you can boost the best collab as a Spark / partnership ad.</li>
+          <li>Skip pure lifestyle and ecommerce growth accounts even if they mention "AI" once.</li>
+        </ol>
+      </section>
+    </div>
+
+    <h2>Suggested 5-week calendar</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Reel A</th>
+          <th>Reel B</th>
+          <th>Collab</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>#1 Dashboard proof</td>
+          <td>#5 Three winners list</td>
+          <td>@claragig outreach</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>#3 Contrarian stack</td>
+          <td>#8 Six Snitch jobs</td>
+          <td>@getautoseo reel</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>#2 Reply tutorial</td>
+          <td>#6 Tool stack</td>
+          <td>@devdiariesx reel</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>#4 Tip + lower third</td>
+          <td>#10 Validated refusal</td>
+          <td>@memberspacehq</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>#7 Newsjack</td>
+          <td>#9 Paid stack</td>
+          <td>Boost best collab</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="foot">
+      Source: Snitch MCP list_winners + get_post on production (www.snitchsocial.net) · influencer sizes from TikTok profile metadata · Aug 2026
+    </p>
+  </main>
+</body>
+</html>

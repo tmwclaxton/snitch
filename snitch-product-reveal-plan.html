@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snitch product reveal plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #EFE6D8;
+      --ink: #1C1B1A;
+      --spot: #F0C400;
+      --teal: #3A5F6B;
+      --muted: color-mix(in srgb, var(--ink) 58%, transparent);
+      --line: color-mix(in srgb, var(--ink) 14%, transparent);
+      --card: color-mix(in srgb, #fff 55%, var(--paper));
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Figtree, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+        linear-gradient(180deg, color-mix(in srgb, var(--spot) 12%, var(--paper)), var(--paper) 28%);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    h1, h2, h3 {
+      font-family: "Young Serif", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 0.6rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      position: relative;
+      display: inline-block;
+    }
+
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      color: var(--spot);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin-top: 2.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid var(--spot);
+      display: inline-block;
+    }
+
+    h3 { font-size: 1.15rem; margin-top: 0.4rem; }
+
+    p { margin: 0 0 0.85rem; }
+    a { color: var(--teal); font-weight: 600; }
+    a:hover { color: var(--ink); }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--spot);
+      padding: 0.9rem 1rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Young Serif", Georgia, serif;
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .callout {
+      border: 1.5px solid var(--ink);
+      background: color-mix(in srgb, var(--spot) 22%, var(--paper));
+      padding: 1rem 1.1rem;
+      margin: 1rem 0 1.5rem;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+    }
+
+    .callout.warn {
+      background: color-mix(in srgb, #c45c26 12%, var(--paper));
+    }
+
+    .callout .label {
+      font-family: Caveat, cursive;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .loop {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .loop-step {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 0.75rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .loop-step strong {
+      display: block;
+      font-family: Caveat, cursive;
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .reel {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      margin: 1rem 0;
+      padding: 1.1rem 1.15rem 1.2rem;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--spot) 70%, transparent);
+      break-inside: avoid;
+    }
+
+    .reel-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .reel-head h3 { margin: 0; flex: 1 1 16rem; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 0.15rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill.tech { background: color-mix(in srgb, var(--spot) 55%, white); }
+    .pill.cat { background: color-mix(in srgb, var(--teal) 18%, var(--paper)); }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .steps {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.15rem;
+    }
+
+    .steps li { margin: 0.35rem 0; }
+
+    details {
+      border-top: 1px dashed var(--line);
+      padding-top: 0.65rem;
+      margin-top: 0.4rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    summary:hover { color: var(--teal); }
+
+    .caption {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .script {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--ink);
+      background: color-mix(in srgb, var(--spot) 18%, white);
+      box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+
+    .script-label {
+      font-family: Caveat, cursive;
+      font-size: 1.3rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .script-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .script-body {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      font-family: Figtree, system-ui, sans-serif;
+    }
+
+    .script-cue {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .script-sfx {
+      color: #8a5200;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .script-music {
+      color: color-mix(in srgb, var(--ink) 55%, var(--teal));
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .script-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: -0.35rem 0 1rem;
+    }
+
+    .script-key span { font-weight: 700; }
+    .script-key .k-vis { color: var(--teal); }
+    .script-key .k-sfx { color: #8a5200; }
+    .script-key .k-mus { color: color-mix(in srgb, var(--ink) 55%, var(--teal)); font-style: italic; }
+
+    .prep {
+      margin: 0.5rem 0 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid var(--spot);
+      background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+      font-size: 0.92rem;
+    }
+
+    .prep strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: color-mix(in srgb, var(--ink) 92%, var(--paper));
+      color: var(--paper);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .weeks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .week-card {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 1rem 1.1rem;
+      box-shadow: 3px 3px 0 var(--spot);
+    }
+
+    .week-card h3 { margin-bottom: 0.7rem; }
+
+    .foot {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 800px) {
+      .stats, .weeks, .loop { grid-template-columns: 1fr 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .stats, .weeks, .loop { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      .reel, .stat, .week-card, .callout, .script, .loop-step { box-shadow: none; break-inside: avoid; }
+      details[open] summary ~ * { display: block !important; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 data-text="Snitch product reveal plan">Snitch product reveal plan</h1>
+    <p class="lede">
+      Founder-led “here’s something I’ve been working on” reels. Each one steals a winner category/technique from the
+      <a href="./snitch-social-marketing-plan.html">recreation plan</a>,
+      then folds Snitch into the script as both the product and the guidance that made <em>this</em> reel.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><strong>8</strong><span>Reveal reels</span></div>
+      <div class="stat"><strong>Meta</strong><span>Product = guidance loop</span></div>
+      <div class="stat"><strong>1 week</strong><span>Launch burst option</span></div>
+      <div class="stat"><strong>Prod</strong><span>Show real Snitch UI</span></div>
+    </div>
+
+    <div class="callout">
+      <div class="label">The trick</div>
+      <p style="margin:0">Don’t pitch Snitch as a slideshow. Pitch the reel you’re posting. Then admit you used Snitch winners + how-to-copy to build it. Viewers feel the product before you name the CTA.</p>
+    </div>
+
+    <h2>The meta loop (do this before every reveal)</h2>
+    <div class="loop">
+      <div class="loop-step">
+        <strong>1. Pick a winner</strong>
+        Open <a href="https://www.snitchsocial.net/winners">Winners</a>. Choose one format you’ll steal today.
+      </div>
+      <div class="loop-step">
+        <strong>2. Steal the craft</strong>
+        Read hook + how-to-copy. Keep the technique. Rewrite the words for a Snitch reveal.
+      </div>
+      <div class="loop-step">
+        <strong>3. Film the reveal</strong>
+        “I’ve been building something…” then show the product doing the job.
+      </div>
+      <div class="loop-step">
+        <strong>4. Break the fourth wall</strong>
+        End with: this reel’s structure came from that winner / Snitch guidance.
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="label">Film checklist</div>
+      <p style="margin:0">Have Snitch open on desktop. Log into production. Have one real winner open in a tab (with how-to-copy visible). Screen-record that tab as “the guidance” B-roll. Never fake Notion boards.</p>
+    </div>
+
+    <h2>8 product reveal reels</h2>
+    <p class="lede">Plain lines = verbatim dialogue. Teal = picture. Brown = SFX. Italic = music. Don’t say the brackets out loud.</p>
+    <p class="script-key">
+      <span><span class="k-vis">[VISUAL]</span> what to show</span>
+      <span><span class="k-sfx">[SFX]</span> whoosh / click / pop</span>
+      <span><span class="k-mus">[MUSIC]</span> bed / sting</span>
+    </p>
+
+    <!-- 1 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>1. Soft launch - I’ve been building this</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: dashboard proof</span>
+          <span class="pill cat">Category: product reveal</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #1 dashboard walkthrough (<a href="https://www.snitchsocial.net/feed/76">feed/76</a>)</p>
+      <p class="meta"><strong>Job:</strong> First public “here it is” without sounding like a launch deck.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Open winners → pick one high-score rival reel → leave how-to-copy on screen for the fourth-wall beat.
+      </div>
+      <ol class="steps">
+        <li>Face hook: “I’ve been working on something quietly…”</li>
+        <li>Screen-record Snitch winners + one analysis sticker.</li>
+        <li>Circle score / hook / how-to-copy as you name them.</li>
+        <li>Fourth wall: show the winner you stole this format from.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · soft launch · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: soft curious bed under]</span>
+<span class="script-cue">[face, quiet energy, slight smile]</span>
+<span class="script-sfx">[SFX: soft room tone in]</span>
+Okay I’ve been working on something for a while and I think I’m finally ready to just… show it.
+
+<span class="script-cue">[cut to Snitch winners board]</span>
+<span class="script-sfx">[SFX: whoosh]</span>
+It’s called Snitch.
+
+It’s a board that watches competitor reels for you. Scores them. Tells you why they won. And then - this is the part I actually needed - how to copy them.
+
+<span class="script-cue">[circle highlight score, then how-to-copy]</span>
+<span class="script-sfx">[SFX: UI click + ding]</span>
+Views… hook… remake notes. On one screen. No doomscrolling.
+
+<span class="script-cue">[split: your face | the winner post you stole from]</span>
+<span class="script-sfx">[SFX: paper peel]</span>
+<span class="script-music">[MUSIC: tiny lift]</span>
+And yeah - the structure of this reel? I pulled it from a winner on here. Followed the how-to-copy. Rewrote it for Snitch.
+
+That’s the whole product. You steal the craft. Not the words.
+
+If you wanna try it, link’s in my bio - snitchsocial.net.
+<span class="script-sfx">[SFX: soft end click]</span>
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">I’ve been building this quietly. Snitch tracks rival reels, scores them, and tells you how to remake them. This reel’s structure came from a winner on the board. snitchsocial.net</p>
+      </details>
+    </article>
+
+    <!-- 2 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>2. Reply reveal - “what are you building?”</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: reply tutorial</span>
+          <span class="pill cat">Category: FAQ → demo</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #2 reply walkthrough (<a href="https://www.snitchsocial.net/feed/72">feed/72</a>)</p>
+      <p class="meta"><strong>Job:</strong> Seed a comment, answer it with a live product path.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Pin a real or staged comment: “wait what are you building?” Have Winners → post → how-to-copy ready to click live.
+      </div>
+      <ol class="steps">
+        <li>Comment sticker on screen.</li>
+        <li>Face for 2s, then hard-cut into Snitch click path.</li>
+        <li>Narrate each click out loud.</li>
+        <li>End: “I made this reply the same way Snitch teaches remakes.”</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · reply format · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: light curious loop]</span>
+<span class="script-cue">[comment sticker: “wait what are you building?”]</span>
+<span class="script-sfx">[SFX: notification bubble]</span>
+Someone asked what I’ve been building.
+
+<span class="script-cue">[face]</span>
+Okay I’ll just show you instead of doing a pitch.
+
+<span class="script-cue">[screen: Winners]</span>
+<span class="script-sfx">[SFX: whoosh]</span>
+Winners.
+
+<span class="script-cue">[open a post]</span>
+<span class="script-sfx">[SFX: UI tap]</span>
+Open the post.
+
+<span class="script-cue">[scroll to how-to-copy]</span>
+<span class="script-sfx">[SFX: scroll tick]</span>
+How to copy.
+
+That’s Snitch. Competitor intel for people who actually ship content.
+
+<span class="script-cue">[flash the original winner you used as the reply template]</span>
+<span class="script-sfx">[SFX: soft glitch whoosh]</span>
+And this reply format? Yeah - I stole it from a winner on the board. That’s kind of the point.
+
+Link in bio if you wanna poke around.
+<span class="script-music">[MUSIC: short tag out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Replying to: what are you building? Live walkthrough of Snitch - winners, scores, how to copy. This reply format came from a winner on the board.</p>
+      </details>
+    </article>
+
+    <!-- 3 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>3. Contrarian reveal - you don’t need another suite</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: hot take contrast</span>
+          <span class="pill cat">Category: positioning</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #3 Obsidian / hype vs need (<a href="https://www.snitchsocial.net/feed/74">feed/74</a>)</p>
+      <p class="meta"><strong>Job:</strong> Position Snitch against bloated listening tools while revealing it.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Grab one ugly enterprise UI screenshot. Have Snitch feed/winners ready for the smash-cut.
+      </div>
+      <ol class="steps">
+        <li>Hook naming Brandwatch / Meltwater / “listening suite.”</li>
+        <li>Flash dense enterprise UI, then smash to Snitch.</li>
+        <li>Kinetic: HYPE vs WHAT YOU NEED.</li>
+        <li>Admit you borrowed the contrast format from a Snitch winner.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · contrarian · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: tense low drone under hook]</span>
+<span class="script-cue">[face, kinetic: HYPE]</span>
+<span class="script-sfx">[SFX: record scratch-ish hit]</span>
+Everyone keeps saying you need another social listening suite.
+
+Do you though?
+
+<span class="script-cue">[flash dense enterprise UI]</span>
+<span class="script-sfx">[SFX: heavy whoosh + muted alarm]</span>
+Because that stack is for agencies with ten seats and a six-month rollout.
+
+<span class="script-cue">[smash-cut to Snitch · kinetic: WHAT YOU NEED]</span>
+<span class="script-sfx">[SFX: hard slam cut]</span>
+<span class="script-music">[MUSIC: flip brighter]</span>
+I’ve been building something smaller on purpose.
+
+Snitch. Rival reels. Winners. How to copy them. That’s the job.
+
+<span class="script-cue">[quick show of the winner that used this contrast format]</span>
+<span class="script-sfx">[SFX: soft stamp]</span>
+Funny enough - this exact “hype versus what you need” structure? Came from a winner inside Snitch. I remade it for the reveal.
+
+Save this before you buy another seat you won’t open.
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">You don’t need another enterprise listening suite to steal what works. I’ve been building Snitch for rival reels + winners + how-to-copy. This contrast format came from a winner on the board.</p>
+      </details>
+    </article>
+
+    <!-- 4 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>4. Tip reveal - one habit that made the product click</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: pattern-interrupt tip</span>
+          <span class="pill cat">Category: authority / habit</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #4 IndexNow tip energy (<a href="https://www.snitchsocial.net/feed/63">feed/63</a>)</p>
+      <p class="meta"><strong>Job:</strong> Teach a Snitch habit while soft-launching the product.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Lower-third mascot/wordmark ready. Screen path: sync → winners → rescore (or open top winner).
+      </div>
+      <ol class="steps">
+        <li>Giant title: TRACK WINNERS DAILY.</li>
+        <li>Explain rescore-after-sync in plain talk.</li>
+        <li>10s click path on screen.</li>
+        <li>Say you shaped this tip reel from a winner’s pattern-interrupt format.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · tip + lower third · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: punchy tip bed]</span>
+<span class="script-cue">[giant title: TRACK WINNERS DAILY · Snitch mark in lower third]</span>
+<span class="script-sfx">[SFX: big title slam]</span>
+Track winners. Daily.
+
+Not as a vibe. As a button.
+
+<span class="script-cue">[face]</span>
+I’ve been building Snitch around one habit that actually stuck for me -
+
+<span class="script-cue">[screen: winners → rescore / open top]</span>
+<span class="script-sfx">[SFX: UI clicks ×3]</span>
+- after every sync, rescore your winners. Fresh posts come in. The board tells you what’s still hot this week. Not last month.
+
+<span class="script-cue">[flash source winner tip format briefly]</span>
+<span class="script-sfx">[SFX: end ding]</span>
+And yes, I stole this big-title tip format from a winner on the board. Feels illegal. That’s the product.
+
+Link in bio if you want the habit with a UI attached.
+<span class="script-music">[MUSIC: sting out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">One habit I’ve built Snitch around: rescore winners after every sync. This tip format came from a winner on the board. snitchsocial.net</p>
+      </details>
+    </article>
+
+    <!-- 5 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>5. List reveal - 3 winners that taught me how to launch</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: numbered list + PiP</span>
+          <span class="pill cat">Category: social proof / meta</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #5 “3 instead of doomscrolling” (<a href="https://www.snitchsocial.net/feed/70">feed/70</a>)</p>
+      <p class="meta"><strong>Job:</strong> Product reveal through three real board examples.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Pick 3 real winners from your board. Note one craft line each (hook / format / CTA). Have thumbnails ready for PiP.
+      </div>
+      <ol class="steps">
+        <li>Hook: stop guessing how to launch - study these three.</li>
+        <li>PiP each winner while you name the craft steal.</li>
+        <li>Reveal: Snitch is where those three live.</li>
+        <li>Close: this list format also came from a winner.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · fill the craft lines · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: upbeat list bed]</span>
+<span class="script-cue">[face]</span>
+<span class="script-sfx">[SFX: finger snap]</span>
+I’ve been working on a product… and these three competitor reels basically taught me how to talk about it.
+
+<span class="script-cue">[PiP winner 1 · arrow]</span>
+<span class="script-sfx">[SFX: whoosh + number pop “1”]</span>
+One - [FILL: hook pattern]. That cold open that stops the scroll in two seconds. I used that energy for the reveal.
+
+<span class="script-cue">[PiP winner 2]</span>
+<span class="script-sfx">[SFX: whoosh + number pop “2”]</span>
+Two - [FILL: format]. Screen plus face. Proof on the bottom. I copied that layout for the demo.
+
+<span class="script-cue">[PiP winner 3]</span>
+<span class="script-sfx">[SFX: whoosh + number pop “3”]</span>
+Three - [FILL: CTA move]. Comment keyword, then actually follow up. That’s going in my launch posts.
+
+<span class="script-cue">[cut to Snitch winners board with those three visible]</span>
+<span class="script-sfx">[SFX: paper slap]</span>
+They all live in Snitch. Scores. How-to-copy. That’s the thing I’ve been building.
+
+<span class="script-cue">[back to face]</span>
+And this whole “three instead of doomscrolling” structure? Also from a winner on the board. Full circle.
+
+Link in bio.
+<span class="script-music">[MUSIC: fade under CTA]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">3 competitor reels that taught me how to launch Snitch - pulled from my winners board, not my FYP. This list format came from a winner too.</p>
+      </details>
+    </article>
+
+    <!-- 6 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>6. Stack reveal - where Snitch sits</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: tool-stack hard cuts</span>
+          <span class="pill cat">Category: founder stack</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #6 tools I use daily (<a href="https://www.snitchsocial.net/feed/60">feed/60</a>)</p>
+      <p class="meta"><strong>Job:</strong> Place Snitch in a real stack and claim the competitive slot.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Logo cards for your real stack + Snitch. Keep cuts snappy. End card: stack link / snitchsocial.net.
+      </div>
+      <ol class="steps">
+        <li>Open on logo grid.</li>
+        <li>Hard-cut per tool + one-word job.</li>
+        <li>Snitch gets the longer beat: competitor reels + winners.</li>
+        <li>Admit the stack format came from a Snitch winner.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~35s · tool stack · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: clean mid-energy bed]</span>
+<span class="script-cue">[logo grid drops in]</span>
+<span class="script-sfx">[SFX: grid slam]</span>
+Tools I actually use while building Snitch - not a fake top-forty list.
+
+<span class="script-cue">[hard cut · research tool]</span>
+<span class="script-sfx">[SFX: hard cut whoosh]</span>
+Research.
+
+<span class="script-cue">[Claude / AI]</span>
+<span class="script-sfx">[SFX: hard cut]</span>
+Writing.
+
+<span class="script-cue">[CapCut]</span>
+<span class="script-sfx">[SFX: hard cut]</span>
+Editing.
+
+<span class="script-cue">[Snitch logo punch]</span>
+<span class="script-sfx">[SFX: punch + soft coin]</span>
+And Snitch - the thing I’ve been building - sits here. Competitor reels. Winners. How to copy. The social intel layer.
+
+<span class="script-cue">[flash stack-format source winner]</span>
+I even remade this stack format from a winner inside Snitch. Eating my own cooking.
+
+Stack link’s in the bio.
+<span class="script-music">[MUSIC: end tag]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">The stack I use while building Snitch. Snitch is the competitive layer. Yes, this stack format came from a winner on the board.</p>
+      </details>
+    </article>
+
+    <!-- 7 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>7. Jobs reveal - six roles inside the product</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: named kinetic list</span>
+          <span class="pill cat">Category: Agents / MCP GTM</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #8 six AI skills (<a href="https://www.snitchsocial.net/feed/71">feed/71</a>)</p>
+      <p class="meta"><strong>Job:</strong> Personify Snitch as six jobs; bridge to Agents page.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Kinetic titles ready: Scout, Syncer, Analyst, Winner Picker, Copy Coach, Collab Finder. Optional mustard-marker notebook B-roll.
+      </div>
+      <ol class="steps">
+        <li>Face: “I’ve been building six jobs into one product.”</li>
+        <li>Say each job with kinetic text.</li>
+        <li>CTA: comment SKILLS / Agents.</li>
+        <li>Fourth wall: this list format was guided by a Snitch winner.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · kinetic jobs · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: rhythmic list bed, hit per job]</span>
+<span class="script-cue">[face]</span>
+I’ve been building something that basically runs six jobs for social intel.
+
+<span class="script-cue">[kinetic: SCOUT]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Scout - finds the rivals worth watching.
+
+<span class="script-cue">[kinetic: SYNCER]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Syncer - pulls their latest reels.
+
+<span class="script-cue">[kinetic: ANALYST]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Analyst - breaks down hook and format.
+
+<span class="script-cue">[kinetic: WINNER PICKER]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Winner picker - shows what actually scored.
+
+<span class="script-cue">[kinetic: COPY COACH]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Copy coach - how to remake it without sounding like a clone.
+
+<span class="script-cue">[kinetic: COLLAB FINDER]</span>
+<span class="script-sfx">[SFX: typewriter pop + soft ding]</span>
+Collab finder - who to partner with next.
+
+That’s Snitch. Humans can run it. Agents can too.
+
+<span class="script-cue">[flash source “6 skills” winner]</span>
+And this six-title format? Guided by a winner on the board. Comment SKILLS and I’ll send the agent workflow.
+<span class="script-music">[MUSIC: tag out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">I’ve been building six jobs into Snitch: scout, sync, analyze, winners, copy, collabs. This list format came from a winner. Comment SKILLS.</p>
+      </details>
+    </article>
+
+    <!-- 8 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>8. Honest reveal - yes AI helped, no it’s not slop</h3>
+        <div class="pills">
+          <span class="pill tech">Technique: validated refusal</span>
+          <span class="pill cat">Category: trust / human+AI</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Steals from:</strong> Winner #10 can AI content rank (<a href="https://www.snitchsocial.net/feed/68">feed/68</a>)</p>
+      <p class="meta"><strong>Job:</strong> Close the loop: Snitch is research, you are the rewrite - including this reel.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Split screen ready: Snitch how-to-copy on left, your rewritten script (this one) on right.
+      </div>
+      <ol class="steps">
+        <li>Lower-third question stays up.</li>
+        <li>Yes → No → Fix structure.</li>
+        <li>Show Snitch notes beside your rewrite.</li>
+        <li>Say out loud: this reel is the proof.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · yes / no / fix · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: thoughtful bed, leave space]</span>
+<span class="script-cue">[lower third: Can AI help you launch a product?]</span>
+<span class="script-sfx">[SFX: soft question chime]</span>
+Can AI help you launch a product?
+
+Yeah. Kind of. You can study what’s already winning.
+
+<span class="script-cue">[kinetic on torso: NO]</span>
+<span class="script-sfx">[SFX: soft wrong-buzzer]</span>
+But no - if you paste a raw AI script and hit post, people can smell it. Instantly.
+
+<span class="script-cue">[kinetic: THE FIX · Snitch how-to-copy on screen]</span>
+<span class="script-sfx">[SFX: correct ding]</span>
+<span class="script-music">[MUSIC: lift]</span>
+The fix is research first. That’s why I’ve been building Snitch. Hook. Format. How to copy.
+
+<span class="script-cue">[split: Snitch notes | this script / your rewrite]</span>
+<span class="script-sfx">[SFX: paper slide]</span>
+Then you rewrite it in your voice. Human on top. Guidance underneath.
+
+<span class="script-cue">[face, point at camera]</span>
+This reel you’re watching? That’s the loop. Winner on the board → guidance → my words → product reveal.
+
+If you want the research layer, link’s in the bio.
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Yes AI can help you launch. No, lazy AI won’t. I’ve been building Snitch for the research → rewrite loop. This reel is the proof.</p>
+      </details>
+    </article>
+
+    <h2>Suggested reveal calendar</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Reel</th>
+          <th>Technique</th>
+          <th>Fourth-wall beat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mon</td>
+          <td>#1 Soft launch</td>
+          <td>Dashboard proof</td>
+          <td>Show the winner this structure came from</td>
+        </tr>
+        <tr>
+          <td>Tue</td>
+          <td>#2 Reply reveal</td>
+          <td>Reply tutorial</td>
+          <td>“I stole this reply format from the board”</td>
+        </tr>
+        <tr>
+          <td>Wed</td>
+          <td>#5 List reveal</td>
+          <td>Numbered PiP list</td>
+          <td>Three winners that taught the launch</td>
+        </tr>
+        <tr>
+          <td>Thu</td>
+          <td>#3 Contrarian</td>
+          <td>Hype vs need</td>
+          <td>Contrast format from a winner</td>
+        </tr>
+        <tr>
+          <td>Fri</td>
+          <td>#7 Jobs / Agents</td>
+          <td>Kinetic six titles</td>
+          <td>Comment SKILLS + source winner flash</td>
+        </tr>
+        <tr>
+          <td>Sat</td>
+          <td>#6 Stack</td>
+          <td>Tool hard cuts</td>
+          <td>“Eating my own cooking”</td>
+        </tr>
+        <tr>
+          <td>Sun</td>
+          <td>#8 Honest loop</td>
+          <td>Yes / no / fix</td>
+          <td>This reel is the proof</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="lede">Optional stretch: drop #4 tip mid-week as a short habit clip between bigger reveals.</p>
+
+    <h2>Pair with the recreation plan</h2>
+    <div class="weeks">
+      <section class="week-card">
+        <h3>This file</h3>
+        <ol class="steps">
+          <li>Product reveal voice: “I’ve been building…”</li>
+          <li>Snitch is the subject.</li>
+          <li>Winner techniques are the craft layer.</li>
+          <li>Fourth wall: guidance made this reel.</li>
+        </ol>
+      </section>
+      <section class="week-card">
+        <h3><a href="./snitch-social-marketing-plan.html">Recreation plan</a></h3>
+        <ol class="steps">
+          <li>Ongoing content engine after launch week.</li>
+          <li>Same categories, less “reveal,” more series.</li>
+          <li>Collab shortlist + 5-week calendar.</li>
+          <li>Use when you’re past the soft launch.</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="callout">
+      <div class="label">One-liner you can reuse</div>
+      <p style="margin:0">“I didn’t invent this format - I found a winner on Snitch, followed how-to-copy, and rewrote it to reveal the product. That’s the loop.”</p>
+    </div>
+
+    <p class="foot">
+      Companion to snitch-social-marketing-plan.html · techniques mapped from production winners on www.snitchsocial.net · Aug 2026
+    </p>
+  </main>
+</body>
+</html>

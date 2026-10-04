@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snitch × Cursor MCP reveal plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #EFE6D8;
+      --ink: #1C1B1A;
+      --spot: #F0C400;
+      --teal: #3A5F6B;
+      --muted: color-mix(in srgb, var(--ink) 58%, transparent);
+      --line: color-mix(in srgb, var(--ink) 14%, transparent);
+      --card: color-mix(in srgb, #fff 55%, var(--paper));
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Figtree, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+        linear-gradient(180deg, color-mix(in srgb, var(--spot) 12%, var(--paper)), var(--paper) 28%);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    h1, h2, h3 {
+      font-family: "Young Serif", Georgia, serif;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 0.6rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      position: relative;
+      display: inline-block;
+    }
+
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      color: var(--spot);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      margin-top: 2.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid var(--spot);
+      display: inline-block;
+    }
+
+    h3 { font-size: 1.15rem; margin-top: 0.4rem; }
+
+    p { margin: 0 0 0.85rem; }
+    a { color: var(--teal); font-weight: 600; }
+    a:hover { color: var(--ink); }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--spot);
+      padding: 0.9rem 1rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Young Serif", Georgia, serif;
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .callout {
+      border: 1.5px solid var(--ink);
+      background: color-mix(in srgb, var(--spot) 22%, var(--paper));
+      padding: 1rem 1.1rem;
+      margin: 1rem 0 1.5rem;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+    }
+
+    .callout.warn {
+      background: color-mix(in srgb, #c45c26 12%, var(--paper));
+    }
+
+    .callout .label {
+      font-family: Caveat, cursive;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: color-mix(in srgb, var(--ink) 92%, var(--paper));
+      color: var(--paper);
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--ink);
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0.75rem 0 0;
+      line-height: 1.45;
+    }
+
+    .setup {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .setup-card {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 1rem 1.1rem;
+      box-shadow: 3px 3px 0 var(--spot);
+    }
+
+    .setup-card h3 { margin-bottom: 0.55rem; }
+
+    .reel {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      margin: 1rem 0;
+      padding: 1.1rem 1.15rem 1.2rem;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--spot) 70%, transparent);
+      break-inside: avoid;
+    }
+
+    .reel-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .reel-head h3 { margin: 0; flex: 1 1 16rem; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 0.15rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill.tech { background: color-mix(in srgb, var(--spot) 55%, white); }
+    .pill.cat { background: color-mix(in srgb, var(--teal) 18%, var(--paper)); }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .steps {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.15rem;
+    }
+
+    .steps li { margin: 0.35rem 0; }
+
+    details {
+      border-top: 1px dashed var(--line);
+      padding-top: 0.65rem;
+      margin-top: 0.4rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    summary:hover { color: var(--teal); }
+
+    .caption {
+      margin-top: 0.5rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .script {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--ink);
+      background: color-mix(in srgb, var(--spot) 18%, white);
+      box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+
+    .script-label {
+      font-family: Caveat, cursive;
+      font-size: 1.3rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .script-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .script-body {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    .script-cue {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .script-sfx {
+      color: #8a5200;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .script-music {
+      color: color-mix(in srgb, var(--ink) 55%, var(--teal));
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .script-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: -0.35rem 0 1rem;
+    }
+
+    .script-key span { font-weight: 700; }
+    .script-key .k-vis { color: var(--teal); }
+    .script-key .k-sfx { color: #8a5200; }
+    .script-key .k-mus { color: color-mix(in srgb, var(--ink) 55%, var(--teal)); font-style: italic; }
+
+    .prep {
+      margin: 0.5rem 0 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-left: 4px solid var(--spot);
+      background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+      font-size: 0.92rem;
+    }
+
+    .prep strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.92rem;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: color-mix(in srgb, var(--ink) 92%, var(--paper));
+      color: var(--paper);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .foot {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 800px) {
+      .stats, .setup { grid-template-columns: 1fr 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+
+    @media (max-width: 520px) {
+      .stats, .setup { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      .reel, .stat, .setup-card, .callout, .script { box-shadow: none; break-inside: avoid; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1 data-text="Snitch × Cursor MCP reveal">Snitch × Cursor MCP reveal</h1>
+    <p class="lede">
+      Built from the strongest “I built this / MCP connectors” winners on Snitch -
+      especially <a href="https://www.snitchsocial.net/feed/72">@claragig feed/72</a> and
+      <a href="https://www.snitchsocial.net/feed/76">feed/76</a>.
+      Every reel reveals Snitch <em>and</em> shows wiring Cursor straight into it over MCP.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>MCP reveal reels</span></div>
+      <div class="stat"><strong>Clara</strong><span>Primary craft source</span></div>
+      <div class="stat"><strong>Cursor</strong><span>Hero client</span></div>
+      <div class="stat"><strong>/agents</strong><span>Token + docs</span></div>
+    </div>
+
+    <div class="callout">
+      <div class="label">The angle</div>
+      <p style="margin:0">Clara showed “I connected GitHub / Gmail via MCP and the dashboard updates live.” You do the same move - but the connector is <strong>Snitch inside Cursor</strong>. Product reveal + developer GTM in one shot.</p>
+    </div>
+
+    <h2>Connect Cursor to Snitch (film this UI)</h2>
+    <div class="setup">
+      <section class="setup-card">
+        <h3>On snitchsocial.net</h3>
+        <ol class="steps">
+          <li>Open <a href="https://www.snitchsocial.net/agents">www.snitchsocial.net/agents</a></li>
+          <li>Mint / rotate a Sanctum API token (don’t paste it on camera - blur it).</li>
+          <li>Keep Winners open in another tab for the fourth-wall beat.</li>
+        </ol>
+      </section>
+      <section class="setup-card">
+        <h3>In Cursor</h3>
+        <ol class="steps">
+          <li>Settings → MCP → add server <code>snitch</code></li>
+          <li>URL: <code>https://www.snitchsocial.net/mcp</code></li>
+          <li>Header: <code>Authorization: Bearer YOUR_TOKEN</code></li>
+          <li>Reload MCP → ask the agent to call <code>whoami</code></li>
+        </ol>
+      </section>
+    </div>
+
+    <p class="meta">Or merge into project <code>.cursor/mcp.json</code>:</p>
+    <pre class="code">{
+  "mcpServers": {
+    "snitch": {
+      "url": "https://www.snitchsocial.net/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_SNITCH_API_TOKEN"
+      }
+    }
+  }
+}</pre>
+
+    <div class="callout warn">
+      <div class="label">On-camera safety</div>
+      <p style="margin:0">Never show a live bearer token. Blur the Agents token field and the mcp.json secret. Say “token from the Agents page” out loud - don’t read characters.</p>
+    </div>
+
+    <h2>6 reels (Clara craft → Cursor MCP)</h2>
+    <p class="lede">Plain lines = verbatim. Teal = picture. Brown = SFX. Italic = music.</p>
+    <p class="script-key">
+      <span><span class="k-vis">[VISUAL]</span> what to show</span>
+      <span><span class="k-sfx">[SFX]</span> whoosh / click</span>
+      <span><span class="k-mus">[MUSIC]</span> bed / sting</span>
+    </p>
+
+    <!-- 1 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>1. I plugged Cursor into my competitor board</h3>
+        <div class="pills">
+          <span class="pill tech">Steals: Clara dashboard proof</span>
+          <span class="pill cat">feed/76</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Source:</strong> <a href="https://www.snitchsocial.net/feed/76">snitchsocial.net/feed/76</a> · “I built an AI dashboard…”</p>
+      <p class="meta"><strong>Job:</strong> Soft-launch Snitch as the board Cursor talks to over MCP.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Cursor chat open with Snitch MCP green. Snitch winners on the right. Blurred mcp.json on a third pane optional.
+      </div>
+      <ol class="steps">
+        <li>Face: “I’ve been wiring Cursor into something I’ve been building…”</li>
+        <li>Screen: Cursor calling whoami / list_winners.</li>
+        <li>Circle Snitch UI as the agent names scores.</li>
+        <li>Fourth wall: this format came from a Snitch winner.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: soft tech bed]</span>
+<span class="script-cue">[face]</span>
+<span class="script-sfx">[SFX: soft room tone]</span>
+Okay I’ve been wiring Cursor into something I’ve been building…
+
+and it just snitches on competitor reels for me.
+
+<span class="script-cue">[split: Cursor chat | Snitch winners]</span>
+<span class="script-sfx">[SFX: whoosh]</span>
+This is Cursor. This is Snitch - connected over MCP. Same idea as plugging GitHub into an agent… except the data is rival posts.
+
+<span class="script-cue">[agent output: list_winners · circle a score on Snitch]</span>
+<span class="script-sfx">[SFX: UI click + ding]</span>
+I ask for winners. It pulls scores, hooks, how to copy. Right into the chat.
+
+<span class="script-cue">[flash Clara source winner briefly]</span>
+<span class="script-sfx">[SFX: paper peel]</span>
+And yeah - this dashboard-walkthrough format? Came from a winner on the board. I remade it to show the Cursor hookup.
+
+Agents page in the bio if you wanna plug it in.
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">I connected Cursor to Snitch over MCP. Now my editor can pull competitor winners and how-to-copy. Setup: snitchsocial.net/agents</p>
+      </details>
+    </article>
+
+    <!-- 2 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>2. Reply - “how did you connect that?”</h3>
+        <div class="pills">
+          <span class="pill tech">Steals: Clara MCP reply</span>
+          <span class="pill cat">feed/72</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Source:</strong> <a href="https://www.snitchsocial.net/feed/72">snitchsocial.net/feed/72</a> · how I built it + MCP connectors</p>
+      <p class="meta"><strong>Job:</strong> Exact click path: Agents → token → Cursor MCP → whoami.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Stage comment sticker: “how did you connect Cursor to that?” Have Agents page + Cursor Settings → MCP ready. Blur secrets.
+      </div>
+      <ol class="steps">
+        <li>Comment sticker on screen.</li>
+        <li>Narrate: Agents → mint token → Cursor MCP → paste URL.</li>
+        <li>Show whoami returning production app_url.</li>
+        <li>Admit you stole the reply-tutorial format from feed/72.</li>
+      </ol>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · reply tutorial · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: light curious loop]</span>
+<span class="script-cue">[comment sticker: “how did you connect Cursor to that?”]</span>
+<span class="script-sfx">[SFX: notification bubble]</span>
+Someone asked how I connected Cursor to Snitch.
+
+<span class="script-cue">[face]</span>
+I’ll just show you.
+
+<span class="script-cue">[screen: snitchsocial.net/agents]</span>
+<span class="script-sfx">[SFX: whoosh]</span>
+Agents page. Mint a token - don’t put it on TikTok.
+
+<span class="script-cue">[Cursor Settings → MCP]</span>
+<span class="script-sfx">[SFX: UI taps]</span>
+Cursor. Settings. MCP. Add snitch.
+URL is snitchsocial.net/mcp.
+Bearer token in the header.
+
+<span class="script-cue">[reload · agent calls whoami]</span>
+<span class="script-sfx">[SFX: soft ding]</span>
+Reload. Ask whoami. If you see production and your brand… you’re in.
+
+<span class="script-cue">[flash feed/72]</span>
+This reply walkthrough format? Straight from a winner that showed MCP connectors. Same craft. Different product.
+
+Comment MCP and I’ll send the snippet.
+<span class="script-music">[MUSIC: tag out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Replying to: how did you connect Cursor? Agents page → token → Cursor MCP → whoami. Full path in the video. Comment MCP.</p>
+      </details>
+    </article>
+
+    <!-- 3 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>3. Myth bust - you don’t need another dashboard tab</h3>
+        <div class="pills">
+          <span class="pill tech">Steals: followmario myth + Clara contrast</span>
+          <span class="pill cat">feed/81 + feed/74</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Sources:</strong> <a href="https://www.snitchsocial.net/feed/81">feed/81</a> myth-bust · <a href="https://www.snitchsocial.net/feed/74">feed/74</a> hype vs need</p>
+      <p class="meta"><strong>Job:</strong> Position Cursor+MCP against “live inside twelve SaaS tabs.”</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Ugly multi-tab browser screenshot vs Cursor chat pulling winners.
+      </div>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~40s · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: tense then bright]</span>
+<span class="script-cue">[face]</span>
+<span class="script-sfx">[SFX: record scratch-ish]</span>
+Most people think competitor research means… living in twelve tabs.
+
+Do you though?
+
+<span class="script-cue">[flash chaotic tab screenshot]</span>
+<span class="script-sfx">[SFX: heavy whoosh]</span>
+That’s the old way.
+
+<span class="script-cue">[smash to Cursor + Snitch MCP]</span>
+<span class="script-sfx">[SFX: hard slam]</span>
+I’ve been building Snitch so Cursor can just… ask.
+Winners. Hooks. How to copy. Over MCP. Inside the editor you already live in.
+
+<span class="script-cue">[quick source flash]</span>
+Stole this myth-bust structure from product-reveal winners on the board. Remade it for the Cursor hookup.
+
+Agents link in bio.
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">You don’t need twelve competitor tabs. Connect Cursor to Snitch over MCP and ask for winners. snitchsocial.net/agents</p>
+      </details>
+    </article>
+
+    <!-- 4 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>4. Tip - whoami first, then winners</h3>
+        <div class="pills">
+          <span class="pill tech">Steals: tip + lower third</span>
+          <span class="pill cat">feed/63 energy</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Job:</strong> One habit after connecting MCP - always whoami before billable tools.</p>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~30s · tip · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: punchy tip bed]</span>
+<span class="script-cue">[giant title: CALL WHOAMI FIRST · Snitch mark lower third]</span>
+<span class="script-sfx">[SFX: title slam]</span>
+Call whoami first.
+
+<span class="script-cue">[face]</span>
+If you just plugged Snitch into Cursor over MCP - don’t jump straight into find_influencers.
+
+<span class="script-cue">[screen: agent whoami → app_url production]</span>
+<span class="script-sfx">[SFX: UI clicks]</span>
+Whoami. Check you’re on www.snitchsocial.net, not localhost. Check brand warnings. Then list_winners.
+
+One free habit. Saves you burning credits on the wrong database.
+
+<span class="script-cue">[Agents page flash]</span>
+Token lives on the Agents page. Link in bio.
+<span class="script-music">[MUSIC: sting out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Cursor + Snitch MCP tip: always whoami before billable tools. Confirm production app_url. snitchsocial.net/agents</p>
+      </details>
+    </article>
+
+    <!-- 5 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>5. Six agent jobs over MCP</h3>
+        <div class="pills">
+          <span class="pill tech">Steals: six skills list</span>
+          <span class="pill cat">feed/71</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Source:</strong> <a href="https://www.snitchsocial.net/feed/71">feed/71</a> · six AI skills</p>
+      <p class="meta"><strong>Job:</strong> Personify Snitch MCP tools as jobs Cursor can run.</p>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · kinetic list · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: rhythmic list bed]</span>
+<span class="script-cue">[face]</span>
+I plugged Cursor into Snitch over MCP - and suddenly it’s running six jobs for me.
+
+<span class="script-cue">[kinetic: SCOUT]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Scout - suggest competitors.
+
+<span class="script-cue">[kinetic: SYNCER]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Syncer - pull their reels.
+
+<span class="script-cue">[kinetic: ANALYST]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Analyst - analyze_post.
+
+<span class="script-cue">[kinetic: WINNER PICKER]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Winner picker - list_winners.
+
+<span class="script-cue">[kinetic: COPY COACH]</span>
+<span class="script-sfx">[SFX: typewriter pop]</span>
+Copy coach - how_to_copy on get_post.
+
+<span class="script-cue">[kinetic: COLLAB FINDER]</span>
+<span class="script-sfx">[SFX: typewriter pop + ding]</span>
+Collab finder - find_influencers.
+
+That’s the product. Cursor is the remote. Snitch is the data layer.
+
+Comment SKILLS for the Agents setup.
+<span class="script-music">[MUSIC: tag out]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">Six jobs Cursor runs once you connect Snitch MCP: scout, sync, analyze, winners, copy, collabs. Comment SKILLS.</p>
+      </details>
+    </article>
+
+    <!-- 6 -->
+    <article class="reel">
+      <div class="reel-head">
+        <h3>6. This reel was planned in Cursor</h3>
+        <div class="pills">
+          <span class="pill tech">Steals: yes / no / fix</span>
+          <span class="pill cat">feed/68 energy</span>
+        </div>
+      </div>
+      <p class="meta"><strong>Job:</strong> Full meta loop - agent used list_winners + content_plan workflow; you’re filming the output.</p>
+      <div class="prep">
+        <strong>Before you film</strong>
+        Have a Cursor transcript showing workflow_guide → list_winners → this script draft. Blur tokens. Show feed/76 as the craft source.
+      </div>
+      <div class="script">
+        <div class="script-label">Script to read</div>
+        <div class="script-meta">~45s · meta proof · read only the plain lines</div>
+        <pre class="script-body"><span class="script-music">[MUSIC: thoughtful bed]</span>
+<span class="script-cue">[lower third: Can Cursor plan your product reveal?]</span>
+<span class="script-sfx">[SFX: question chime]</span>
+Can Cursor plan your product reveal?
+
+Yeah - if it’s plugged into real competitor data.
+
+<span class="script-cue">[kinetic: NO]</span>
+<span class="script-sfx">[SFX: soft buzzer]</span>
+No - if it’s just vibes and a blank chat.
+
+<span class="script-cue">[kinetic: THE FIX · Cursor calling Snitch tools]</span>
+<span class="script-sfx">[SFX: correct ding]</span>
+The fix: connect Snitch over MCP. Agents page. Token. Cursor Settings.
+
+<span class="script-cue">[split: Cursor transcript | this filming setup | feed/76]</span>
+<span class="script-sfx">[SFX: paper slide]</span>
+This reel? Cursor called workflow_guide, pulled winners, stole Clara’s “I built this” craft, and helped write the script.
+
+Human on camera. Snitch in the loop. Cursor as the remote.
+
+If you want that setup - snitchsocial.net/agents.
+<span class="script-music">[MUSIC: fade]</span></pre>
+      </div>
+      <details>
+        <summary>Caption seed</summary>
+        <p class="caption">This reel was planned in Cursor with Snitch MCP - winners, how-to-copy, then a human rewrite. Connect at snitchsocial.net/agents</p>
+      </details>
+    </article>
+
+    <h2>Suggested order</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Reel</th>
+          <th>Show on screen</th>
+          <th>CTA keyword</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>#1 Cursor → board</td>
+          <td>list_winners in chat + Snitch UI</td>
+          <td>Agents link</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>#2 Reply setup</td>
+          <td>Agents → MCP settings → whoami</td>
+          <td>Comment MCP</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>#5 Six jobs</td>
+          <td>Kinetic tool names</td>
+          <td>Comment SKILLS</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>#3 Myth bust</td>
+          <td>Tabs vs Cursor</td>
+          <td>Agents link</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>#4 whoami tip</td>
+          <td>whoami app_url</td>
+          <td>Save / Agents</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>#6 Meta proof</td>
+          <td>This reel’s Cursor transcript</td>
+          <td>Agents link</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Companion plans</h2>
+    <p class="lede">
+      <a href="./snitch-product-reveal-plan.html">Product reveal plan</a> -
+      broader “I’ve been building…” without the Cursor focus.
+      <a href="./snitch-social-marketing-plan.html">Recreation plan</a> -
+      ongoing series + collabs after the MCP launch burst.
+    </p>
+
+    <div class="callout">
+      <div class="label">One-liner</div>
+      <p style="margin:0">“Clara connected apps over MCP so her dashboard stayed live. I connected Cursor to Snitch the same way - so competitor winners show up in the editor.”</p>
+    </div>
+
+    <p class="foot">
+      Craft sources: www.snitchsocial.net/feed/72, /feed/76, /feed/81, /feed/71 · setup: www.snitchsocial.net/agents · Aug 2026
+    </p>
+  </main>
+</body>
+</html>
