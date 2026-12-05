@@ -119,6 +119,23 @@ const mainNavItems: NavItem[] = [
         icon: Sun,
     },
     {
+        title: 'This week',
+        href: brief(),
+        icon: CalendarDays,
+    },
+    {
+        title: 'Monthly report',
+        href: monthlyReport(),
+        icon: FileText,
+        exact: true,
+    },
+    {
+        title: 'Growth',
+        href: growth(),
+        icon: TrendingUp,
+        exact: true,
+    },
+    {
         title: 'Brand',
         href: brand(),
         icon: Store,
@@ -132,23 +149,6 @@ const mainNavItems: NavItem[] = [
         title: 'Feed',
         href: feed(),
         icon: Clapperboard,
-    },
-    {
-        title: 'This week',
-        href: brief(),
-        icon: CalendarDays,
-    },
-    {
-        title: 'Growth',
-        href: growth(),
-        icon: TrendingUp,
-        exact: true,
-    },
-    {
-        title: 'Monthly report',
-        href: monthlyReport(),
-        icon: FileText,
-        exact: true,
     },
     {
         title: 'Explore',
